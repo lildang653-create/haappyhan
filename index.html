@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:sans-serif;
+  overflow:hidden;
+}
+
+/* CENTER */
+.center{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+
+/* TAP */
+#start{
+  font-size:20px;
+}
+
+/* NAME */
+#name{
+  font-size:48px;
+  letter-spacing:6px;
+  white-space:nowrap;
+}
+
+/* SHAKE */
+.shake{
+  display:inline-block;
+  animation:shake 0.2s infinite;
+}
+@keyframes shake{
+  0%{transform:translate(1px,0);}
+  50%{transform:translate(-1px,0);}
+  100%{transform:translate(1px,0);}
+}
+
+/* STORY */
+#wish{
+  font-size:20px;
+  max-width:320px;
+  line-height:1.6;
+}
+
+/* LETTER FLOAT */
+.letter{
+  position:absolute;
+  font-size:30px;
+  animation:float 3s infinite ease-in-out;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
+
+/* GLOW */
+#glow{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:200px;
+  height:200px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:rgba(255,255,255,0.1);
+  animation:pulse 1s infinite;
+}
+@keyframes pulse{
+  0%{opacity:0.2;}
+  50%{opacity:0.6;}
+  100%{opacity:0.2;}
+}
+
+/* INPUT */
+#math{
+  position:absolute;
+  bottom:20%;
+  left:50%;
+  transform:translateX(-50%);
+}
+#math input{
+  padding:10px;
+  font-size:20px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div id="start" class="center">chạm vào màn hình</div>
+
+<script>
+
+let started=false;
+
+document.body.onclick=function(){
+  if(started) return;
+  started=true;
+  document.getElementById("start").remove();
+  showName();
+};
+
+/* ===== NAME ===== */
+let nameText="KIEU HAN";
+let i=0;
+
+function showName(){
+  let el=document.createElement("div");
+  el.id="name";
+  el.className="center";
+  document.body.appendChild(el);
+
+  let t=setInterval(()=>{
+    el.innerHTML+=`<span class="shake">${nameText[i]}</span>`;
+    i++;
+    if(i>=nameText.length){
+      clearInterval(t);
+      setTimeout(()=>{
+        el.remove();
+        showStory();
+      },1000);
+    }
+  },150);
+}
+
+/* ===== STORY ===== */
+let lines=[
+"Ê thiệt chứ 😌",
+"ban đầu tính làm đơn giản thôi...",
+"mà nghĩ lại, sinh nhật mà làm sơ sài quá coi sao được 😏",
+"Với lại...",
+"tuổi mới rồi nha 👀",
+"chúc lúc nào cũng vui vẻ,",
+"đi đâu cũng gặp chuyện dễ thương,",
+"ăn gì cũng ngon (cái này quan trọng 😌),",
+"và đặc biệt là...",
+"luôn luôn là chính mình — phiên bản xịn nhất 💖"
+];
+
+let idx=0;
+
+function showStory(){
+  let el=document.createElement("div");
+  el.id="wish";
+  el.className="center";
+  document.body.appendChild(el);
+
+  let t=setInterval(()=>{
+    el.innerHTML=lines[idx];
+    idx++;
+    if(idx>=lines.length){
+      clearInterval(t);
+      setTimeout(()=>{
+        el.remove();
+        setTimeout(startHB,2000);
+      },1000);
+    }
+  },1500);
+}
+
+/* ===== HAPPY FLOW ===== */
+let letters=[];
+let text="HAPPYBIRTHDAYTOYOU";
+
+function startHB(){
+  let glow=document.createElement("div");
+  glow.id="glow";
+  document.body.appendChild(glow);
+
+  for(let i=0;i<text.length;i++){
+    let d=document.createElement("div");
+    d.className="letter";
+    d.innerText=text[i];
+
+    d.style.left=Math.random()*window.innerWidth+"px";
+    d.style.top=Math.random()*window.innerHeight+"px";
+
+    document.body.appendChild(d);
+    letters.push(d);
+  }
+
+  let box=document.createElement("div");
+  box.id="math";
+  box.innerHTML=`
+    <div>1904 - 1 = ?</div>
+    <input id="ans">
+  `;
+  document.body.appendChild(box);
+
+  document.getElementById("ans").addEventListener("change",function(){
+    if(this.value=="1903"){
+      box.remove();
+      glow.remove();
+      arrange();
+    }
+  });
+}
+
+/* ===== ARRANGE CHUẨN KHÔNG VỠ ===== */
+function arrange(){
+
+  let centerX=window.innerWidth/2;
+  let centerY=window.innerHeight/2;
+
+  let line1="HAPPY";
+  let line2="BIRTHDAY";
+  let line3="TO YOU";
+
+  let spacing=22;
+
+  letters.forEach((l,i)=>{
+    l.style.transition="1s";
+
+    if(i < line1.length){
+      let baseX=centerX-(line1.length*spacing)/2;
+      l.style.left=(baseX+i*spacing)+"px";
+      l.style.top=(centerY-60)+"px";
+    }
+    else if(i < line1.length+line2.length){
+      let j=i-line1.length;
+      let baseX=centerX-(line2.length*spacing)/2;
+      l.style.left=(baseX+j*spacing)+"px";
+      l.style.top=(centerY)+"px";
+    }
+    else{
+      let j=i-line1.length-line2.length;
+      let baseX=centerX-(line3.length*spacing)/2;
+      l.style.left=(baseX+j*spacing)+"px";
+      l.style.top=(centerY+60)+"px";
+    }
+  });
+
+  setTimeout(flash,1200);
+  setTimeout(showGift,2000);
+}
+
+/* ===== FLASH ===== */
+function flash(){
+  let f=document.createElement("div");
+  document.body.appendChild(f);
+
+  f.style.position="fixed";
+  f.style.width="100%";
+  f.style.height="100%";
+  f.style.background="white";
+  f.style.opacity="0";
+  f.style.animation="flashAnim 0.5s 6";
+
+  let st=document.createElement("style");
+  st.innerHTML=`
+  @keyframes flashAnim{
+    0%{opacity:0;}
+    50%{opacity:0.8;}
+    100%{opacity:0;}
+  }
+  `;
+  document.head.appendChild(st);
+
+  setTimeout(()=>f.remove(),3000);
+}
+
+/* ===== GIFT ===== */
+function showGift(){
+  let g=document.createElement("div");
+  g.innerText="🎁";
+  document.body.appendChild(g);
+
+  g.style.position="absolute";
+  g.style.top="-100px";
+  g.style.left="50%";
+  g.style.transform="translateX(-50%)";
+  g.style.fontSize="70px";
+
+  g.style.animation="drop 1s forwards";
+
+  let st=document.createElement("style");
+  st.innerHTML=`
+  @keyframes drop{
+    0%{top:-100px;}
+    100%{top:50%;}
+  }
+  @keyframes bounce{
+    0%,100%{transform:translate(-50%,0);}
+    50%{transform:translate(-50%,-15px);}
+  }
+  `;
+  document.head.appendChild(st);
+
+  setTimeout(()=>{
+    g.style.animation="bounce 0.6s infinite";
+  },1000);
+
+  g.onclick=()=>{
+    window.location.href="spotify:track:3dVCWzEHQnVV3GMauqiiHl";
+  };
+}
+
+</script>
+
+</body>
+</html>
